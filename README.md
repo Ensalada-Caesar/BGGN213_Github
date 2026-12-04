@@ -28,6 +28,6 @@ My classwork from Barry Grant's [BGGN 213 Bioinformatics](https://bioboot.github
  
  - Class 18: Happy Thanksgiving!
  
- - Class 19:
+ - Class 19: Mini Project: Investigating Pertussis Resurgence
  
- - Class 20: 
+ - Class 20: Online portfolio completion

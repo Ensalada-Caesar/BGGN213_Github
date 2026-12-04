@@ -12,7 +12,7 @@ My classwork from Barry Grant's [BGGN 213 Bioinformatics](https://bioboot.github
 
  - Class 8: [Unsupervised Learning Analysis of Human Breast Cancer Cells](class08/Class_08_PCA_and_Clustering.md)
  
- - Class 9: [Structural Bioinformatics with AlphaFold2](class09/Class_09_Structural_Bioinformatics_R.md)
+ - Class 9: [Structural Bioinformatics with AlphaFold2](class09/Class_09_Structural_Bioninformatics_R.md)
  
  - Class 10: [Halloween Candy Analysis](class10/Halloween_Project_R.md)
  

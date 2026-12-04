@@ -6,4 +6,4 @@ My classwork from Barry Grant's [BGGN 213 Bioinformatics](https://bioboot.github
 
  - Class 6: [R packages from CRAN and Bioconductor]()
 
- - Class 7: [Introduction to Machine Learning]
+ - Class 7: [Introduction to Machine Learning]()

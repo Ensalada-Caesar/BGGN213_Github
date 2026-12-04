@@ -18,7 +18,7 @@ My classwork from Barry Grant's [BGGN 213 Bioinformatics](https://bioboot.github
  
  - Class 11: [HIV-PR AlphaFold2](class11/Class 11 Alphafold R.md)
  
- - Class 12: [Transcriptomics and RNA Seq](class12/Class 122 - Transcriptomics and RNA-Seq R-workup.md)
+ - Class 12: [Transcriptomics and RNA Seq](class12/Class 12 - Transcriptomics and RNA-Seq R-workup.md)
  
  - Class 15: Essential UNIX for Bioinformatics
  

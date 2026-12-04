@@ -24,7 +24,7 @@ My classwork from Barry Grant's [BGGN 213 Bioinformatics](https://bioboot.github
  
  - Class 16: Guest lecture with Dr. Tal
  
- - Class 17: [Introduction to Genome Informatics Lab](Class17_HW.md)
+ - Class 17: [Introduction to Genome Informatics Lab](class17/Class17_HW.md)
  
  - Class 18: Happy Thanksgiving!
  

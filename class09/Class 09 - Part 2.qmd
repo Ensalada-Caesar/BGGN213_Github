@@ -1,0 +1,100 @@
+---
+title: "Class 09 - Part 2: Comparative Structure Analysis"
+author: "Caesar De La Fuente"
+format: pdf
+---
+
+## Background
+
+Here we will perform PCA of protein structural data from the PDB.
+
+## Setup
+
+Load the packages we use, including the BioConductor packages withing BiocManager
+
+```{r, warning = FALSE, message = FALSE}
+library(bio3d)
+library(ggplot2)
+library(msa)
+```
+
+## Getting a sequence
+
+We will start with a single sequence ID.
+
+```{r}
+id <- "1ake_A"
+```
+
+>Q13. How many amino acids are in this sequence, i.e. how long is this sequence? 
+
+```{r}
+aa <- get.pdb(id)
+
+aa <- get.seq(id)
+aa
+```
+
+Now we can query BLAST to search PDB for similar sequences
+
+```{r, eval = FALSE}
+# Blast or hmmer search 
+b <- blast.pdb(aa)
+
+# Plot a summary of search results
+hits <- plot(b)
+# List out some 'top hits'
+head(hits$pdb.id)
+```
+
+```{r, message = FALSE}
+hits <- NULL
+hits$pdb.id <- c('1AKE_A','6S36_A','6RZE_A','3HPR_A','1E4V_A','5EJE_A','1E4Y_A','3X2S_A','6HAP_A','6HAM_A','4K46_A','3GMT_A','4PZL_A')
+
+# Download releated PDB files
+files <- get.pdb(hits$pdb.id, path="pdbs", split=TRUE, gzip=TRUE)
+```
+
+```{r}
+pdbs <- pdbaln(files, fit= TRUE, exefile = "msa")
+```
+
+Visualizing 3D comparisons in R
+
+```{r}
+library(bio3dview)
+
+view.pdbs(pdbs)
+```
+
+```{r}
+pc.xray <- pca(pdbs)
+
+plot(pc.xray)
+```
+
+```{r}
+plot(pc.xray, 1:2)
+```
+
+```{r}
+view.pca(pc.xray)
+```
+Now let's generate a predicted flexibility movie model.
+
+```{r}
+mktrj(pc.xray, file = "pca_result.pdb")
+
+```
+
+Trying out structure prediction methods (side-tangent)
+
+```{r}
+new_pdb <- read.pdb("4q21")
+view.pdb(new_pdb)
+
+#Generate the contact map that predict close interactions of residues
+cm <- cmap(new_pdb, scut = 3)
+plot.cmap(cm, left = T)
+```
+

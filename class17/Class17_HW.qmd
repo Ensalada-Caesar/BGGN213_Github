@@ -1,0 +1,50 @@
+---
+title: "Class 17 - Population Scale Analysis HW"
+author: "Caesar De La Fuente"
+format: pdf
+---
+
+## Section 4: Visualizing Genetic Differences on a Population Scale
+
+>Q13: Read this file into R and determine the sample size for each genotype and their
+corresponding median expression levels for each of these genotypes.
+
+Loading the population data
+```{r}
+Barry_url <- "https://bioboot.github.io/bggn213_F21/class-material/rs8067378_ENSG00000172057.6.txt"
+pop_data <- read.table(Barry_url)
+head(pop_data)
+```
+
+Columns are labeled `sample`, `geno`, and `exp`
+
+Determine Sample Size for each genotype
+```{r}
+library(dplyr)
+
+pop_data %>% group_by(geno) %>% summarise(sample_size = n())
+
+```
+
+Determine the Median Expression of each genotype
+```{r}
+pop_data %>% group_by(geno) %>% summarise(sample_size = n(), median = median(exp))
+```
+
+>Q14: Generate a boxplot with a box per genotype, what could you infer from the relative
+expression value between A/A and G/G displayed in this plot? Does the SNP effect the
+expression of ORMDL3?
+
+```{r}
+library(ggplot2)
+
+grouped_data <- pop_data %>% group_by(geno)
+head(grouped_data)
+
+ggplot(grouped_data, aes(geno, exp, fill = geno)) +
+   geom_jitter(alpha = 0.33)+
+  geom_boxplot()+
+  labs(x = "Genotype", y = "Expression")
+```
+
+From the boxplot, you could infer that the A/A genotype is associated with higher ORMDL3 expression, while the G/G genotype is associated with lower expression

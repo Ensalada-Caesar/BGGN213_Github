@@ -2,7 +2,7 @@
 My classwork from Barry Grant's [BGGN 213 Bioinformatics](https://bioboot.github.io/bggn213_F26/) class at UC Socially Dead!
 
 # Contents
- - Class 4: [Intro to R](class04/test.pdf)
+ - Class 4: [Intro to R](class04/test.md)
 
  - Class 5: [Data Viz with ggplot](class05/class05.md)
 
